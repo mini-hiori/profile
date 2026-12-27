@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<!-- build.py が src/ と docs/data/works.csv から生成しています。直接編集しないでください -->
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="みーにと自己紹介">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="https://profile.mini-hiori.info/images/avater2021_square.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@mini_hiori">
+  <style>
+{{style}}
+  </style>
+  <!-- メニューのページを、押されそうになった時点で先読みする(対応ブラウザのみ) -->
+  <script type="speculationrules">
+    {"prefetch": [{"where": {"selector_matches": ".index-menu a"}, "eagerness": "moderate"}]}
+  </script>
+  <!-- Google Analytics: 表示の邪魔をしないよう、読み込み完了後に取得する -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-BZSPC1W6TQ');
+    addEventListener('load', function () {
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BZSPC1W6TQ';
+        document.head.appendChild(s);
+      }, 0);
+    });
+  </script>
+</head>
+
+<body>
+  <div class="wrapper">
+    <header>
+      <h1 class="title">みーにと自己紹介</h1>
+      <img class="selfy" src="images/avatar-200.webp" srcset="images/avatar-200.webp 2x, images/avatar-300.webp 3x" width="100" height="100" alt="みーにのアイコン">
+      <nav class="index-menu" aria-label="メニュー">
+{{nav}}
+      </nav>
+    </header>
+    <main>
+{{content}}
+    </main>
+    <footer>
+      <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+    </footer>
+  </div>
+</body>
+
+</html>
