@@ -1,149 +1,391 @@
 <!DOCTYPE html>
-<html>
+<html lang="ja">
+<!-- build.py が src/ と docs/data/works.csv から生成しています。直接編集しないでください -->
 
 <head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BZSPC1W6TQ"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>みーにと自己紹介</title>
+  <meta name="description" content="みーにの自己紹介です。作曲・音楽ゲーム・イラスト・エンジニアリングのことや、楽曲制作のご依頼について載せています。">
+  <link rel="canonical" href="https://profile.mini-hiori.info/">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="みーにと自己紹介">
+  <meta property="og:url" content="https://profile.mini-hiori.info/">
+  <meta property="og:title" content="みーにと自己紹介">
+  <meta property="og:description" content="みーにの自己紹介です。作曲・音楽ゲーム・イラスト・エンジニアリングのことや、楽曲制作のご依頼について載せています。">
+  <meta property="og:image" content="https://profile.mini-hiori.info/images/avater2021_square.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@mini_hiori">
+  <style>
+/* orderedlist/minimal をもとにした全ページ共通のスタイル。build.py が各ページに埋め込む */
+:root {
+  color-scheme: light dark;
+  --bg: #fff;
+  --text: #595959;
+  --heading: #393939;
+  --menu: #696969;
+  --link: #1f78a6;
+  --link-hover: #069;
+  --line: #e5e5e5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1b1c1e;
+    --text: #c4c4c4;
+    --heading: #ececec;
+    --menu: #b4b4b4;
+    --link: #6cb8de;
+    --link-hover: #9ad2ef;
+    --line: #3b3d40;
+  }
+}
+
+body {
+  margin: 0;
+  padding: 50px;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Hiragino Sans", "Noto Sans JP", "Yu Gothic Medium", "Yu Gothic", Meiryo, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+  margin: 0 0 20px;
+  color: var(--heading);
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+h3 {
+  font-size: 17px;
+}
+
+h4 {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+p, ul {
+  margin: 0 0 20px;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+/* 文中のリンクは、色だけに頼らず見分けられるよう下線を付ける */
+main p a, main li a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .25em;
+}
+
+main h4 a, main .link-list a, main .year-nav a {
+  text-decoration: none;
+}
+
+hr {
+  height: 1px;
+  margin: 0 0 20px;
+  border: 0;
+  background: var(--line);
+}
+
+small {
+  font-size: 11px;
+}
+
+/* 配置 */
+.wrapper {
+  width: 860px;
+  margin: 0 auto;
+}
+
+header, footer {
+  position: fixed;
+  width: 270px;
+}
+
+footer {
+  bottom: 50px;
+}
+
+footer p {
+  margin: 0;
+}
+
+main {
+  width: 500px;
+  margin-left: auto;
+  padding-bottom: 50px;
+}
+
+/* 左カラム */
+.title {
+  color: var(--menu);
+  font-size: 28px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.selfy {
+  display: block;
+  margin: 0 auto;
+  border-radius: 50%;
+}
+
+.index-menu {
+  margin-top: 50px;
+}
+
+.index-menu a {
+  display: block;
+  width: fit-content;
+  padding: 8px 16px 8px 0;
+  color: var(--menu);
+}
+
+.index-menu a:hover {
+  color: var(--link-hover);
+}
+
+.index-menu a[aria-current] {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+/* links: 指で押しやすい高さを確保する */
+.link-list a {
+  display: inline-block;
+  padding: 3px 12px 3px 0;
+}
+
+/* works */
+.year-nav {
+  display: flex;
+  flex-wrap: wrap;
+  margin: -8px 0 12px;
+}
+
+.year-nav a {
+  padding: 6px 16px 6px 0;
+}
+
+.year {
+  padding-left: 40px;
+}
+
+.year h3 {
+  scroll-margin-top: 20px;
+}
+
+.year ul {
+  list-style: circle;
+}
+
+@media print, screen and (max-width: 960px) {
+  .wrapper, main {
+    width: auto;
+  }
+
+  header, footer {
+    position: static;
+    width: auto;
+  }
+
+  .index-menu {
+    display: flex;
+    justify-content: center;
+    margin: 12px 0;
+  }
+
+  .index-menu a {
+    padding: 9px 20px;
+  }
+
+  main {
+    margin-bottom: 20px;
+    padding: 20px 0;
+    border: 1px solid var(--line);
+    border-width: 1px 0;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  body {
+    padding: 15px;
+    font-size: 16px;
+  }
+
+  h4 {
+    font-size: 16px;
+  }
+
+  ul {
+    padding-left: 1.3em;
+  }
+
+  .link-list a, .year-nav a {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .year {
+    padding-left: 0;
+  }
+}
+
+@media print {
+  body {
+    padding: .4in;
+    font-size: 12pt;
+  }
+}
+  </style>
+  <!-- メニューのページを、押されそうになった時点で先読みする(対応ブラウザのみ) -->
+  <script type="speculationrules">
+    {"prefetch": [{"where": {"selector_matches": ".index-menu a"}, "eagerness": "moderate"}]}
+  </script>
+  <!-- Google Analytics: 表示の邪魔をしないよう、読み込み完了後に取得する -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-
     gtag('config', 'G-BZSPC1W6TQ');
+    addEventListener('load', function () {
+      setTimeout(function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BZSPC1W6TQ';
+        document.head.appendChild(s);
+      }, 0);
+    });
   </script>
-  <meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="chrome=1">
-  <meta name="twitter:card" content="summary" />
-  <!--①-->
-  <meta name="twitter:site" content="@mini_hiori" />
-  <!--②-->
-  <meta name="twitter:image" content="https://mini-hiori.github.io/profile/images/avater2021_square.png" />
-  <!--①-->
-  <meta property="og:url" content="https://mini-hiori.github.io/profile/" />
-  <!--③-->
-  <meta property="og:title" content="みーにと自己紹介" />
-  <!--④-->
-  <meta property="og:description" content="みーにの自己紹介です" />
-  <!--⑤-->
-  <meta property="og:image" content="https://mini-hiori.github.io/profile/images/avater2021_square.png" />
-  <!--⑥-->
-  <meta name="viewport" content="width=device-width">
-  <title>みーにと自己紹介</title>
-  <link rel="stylesheet" href="stylesheets/styles.css">
-  <link rel="stylesheet" href="stylesheets/pygment_trac.css">
-  <link rel="stylesheet" href="stylesheets/orig_add.css">
-  <script src="include.js"></script>
 </head>
 
 <body>
   <div class="wrapper">
-    <script type="text/javascript">
-      include("include/header.html");
-    </script>
-    <section>
-      <div class="main_content">
-        <h2>about me</h2>
-        <div>
-          <hr>
-            <h3>game</h3>
-            <ul>
-              <li>音楽ゲームが大好きです
-                <ul>
-                  <li>2015年末ごろからプレイしています(おじさん)</li>
-                  <ul>
-                    <li>SOUND VOLTEX: 暴龍天👈最も好きなゲーム</li>
-                    <li>betamania IIDX: 八段</li>
-                    <li>DanceDanceRevolution: 14ギリギリクリアくらい</li>
-                    <li>あとビートストリーム、DanceEvolutionなど…😇</li>
-                  </ul>
-                </ul>
-              </li>
-            </ul>
-          <hr>
-            <h3>music</h3>
-            <ul>
-              <li>音楽ゲーム好きが高じて作曲をしています！
-                <ul>
-                  <li>2018年半ばごろにボカロエレクトロに目覚め、<br>
-                    それからは主に電子音楽×合成音声を作って生きています！</li>
-                    <li>2022年ごろから人間ボーカルの曲もできるようになってきました！</li>
-                  <li>作った曲は<a href="https://www.youtube.com/c/minihiori">Youtube</a>などにあげています！</li>
-                  <ul>
-                    <li>提供させていただいた曲やまとまったリリースは<a href="https://profile.mini-hiori.info/works.html">works</a>をどうぞ…</li>
-                  </ul>
-                </ul>
-              </li>
-              <li>機材など
-                <ul>
-                  <li>DAW: FLStudio 2024</li>
-                  <li>ヘッドホン: ULTRASONE Signature Studio</li>
-                  <li>オーディオIF: FOCUSRITE Scarlett Solo (gen3)</li>
-                </ul>
-              </li>
-              <li><a href="https://twitter.com/SOUNDVOLTEX573/status/1312944612873396224">夢がかないました！</a>
-              </li>
-            </ul>
-            <p><a href="https://expier-journey.mini-hiori.info/">ソロアルバム①できました！</a></p>
-            <p><a href="https://flagship-maker.mini-hiori.info/">ソロアルバム②できました！</a></p>
-          <hr>
-          <h3>art</h3>
-          <ul>
-            <li>ときどき絵も描きます…
-              <ul>
-                <li>最近は、SNSのアバターや自作曲のジャケットのために絵を描くことが多いです(全て自分でやる謎のこだわり)</li>
-                <li>描いた絵は<a href="https://www.pixiv.net/users/22469253">pixiv</a>にあげています！少しずつうまくなっている</li>
-              </ul>
-            </li>
-            <li>機材など
-              <ul>
-                <li>ソフト: CLIP STUDIO PAINT</li>
-                <li>ペンタブ: KUMADORI(筆や写楽)</li>
-              </ul>
-            </li>
-          </ul>
-        <hr>
-          <h3>engineering</h3>
-          <ul>
-            <li>role
-              <ul>
-                <li>2019～: サーバーサイドAPI屋さん</li>
-                <li>2021～: SRE屋さん</li>
-              </ul>
-            </li>
-          </ul>
-          <hr>
-          <h3>contact</h3>
-          <div>
-            <p>
-              以下どれかでお願いします！相談のみでも歓迎です🙏
-              <li>mail: minihiori2026[at]gmail.com</li>
-              <li><a href="https://twitter.com/mini_hiori">twitter</a>のDM</li>
-              DiscordはID: mini_hioriですが、フレンド申請を試みる場合は先に上記手段で一報いただけると助かります！
-            </p>
-            <p>
-              基本的には以下のようなスタンスです！
-              <ul>
-                <li>ボーカル曲の作詞&作編曲の依頼を受け付けています！(用途&尺は不問)
-                  <ul>
-                    <li>できれば作詞とボーカルミックスも担当させて頂けると嬉しいです！</li>
-                    <li>曲や詞のテーマ・雰囲気の指定は歓迎です！</li>
-                  </ul>
-                </li>
-                <li>インスト曲の依頼は原則受け付けていないです！(配信用BGM、SEなど。単にインスト曲の作曲に対するモチベーションが低く…)</li>
-                <ul>
-                  <li>どうしてもという場合は相談頂いても大丈夫です！</li>
-                </ul>
-              </ul>
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-    <script type="text/javascript">
-      include("include/footer.html");
-    </script>
+    <header>
+      <h1 class="title">みーにと自己紹介</h1>
+      <img class="selfy" src="images/avatar-200.webp" srcset="images/avatar-200.webp 2x, images/avatar-300.webp 3x" width="100" height="100" alt="みーにのアイコン">
+      <nav class="index-menu" aria-label="メニュー">
+        <a href="./" aria-current="page">ABOUT</a>
+        <a href="works.html">WORKS</a>
+        <a href="links.html">LINKS</a>
+      </nav>
+    </header>
+    <main>
+<h2>about me</h2>
+<hr>
+<h3>game</h3>
+<ul>
+  <li>音楽ゲームが大好きです
+    <ul>
+      <li>2015年末ごろからプレイしています(おじさん)
+        <ul>
+          <li>SOUND VOLTEX: 暴龍天👈最も好きなゲーム</li>
+          <li>beatmania IIDX: 八段</li>
+          <li>DanceDanceRevolution: 14ギリギリクリアくらい</li>
+          <li>あとビートストリーム、DanceEvolutionなど…😇</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+<hr>
+<h3>music</h3>
+<ul>
+  <li>音楽ゲーム好きが高じて作曲をしています！
+    <ul>
+      <li>2018年半ばごろにボカロエレクトロに目覚め、<br>
+        それからは主に電子音楽×合成音声を作って生きています！</li>
+      <li>2022年ごろから人間ボーカルの曲もできるようになってきました！</li>
+      <li>作った曲は<a href="https://www.youtube.com/c/minihiori">Youtube</a>などにあげています！
+        <ul>
+          <li>提供させていただいた曲やまとまったリリースは<a href="works.html">works</a>をどうぞ…</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li>機材など
+    <ul>
+      <li>DAW: FLStudio 2024</li>
+      <li>ヘッドホン: ULTRASONE Signature Studio</li>
+      <li>オーディオIF: FOCUSRITE Scarlett Solo (gen3)</li>
+    </ul>
+  </li>
+  <li><a href="https://twitter.com/SOUNDVOLTEX573/status/1312944612873396224">夢がかないました！</a></li>
+</ul>
+<p><a href="https://expier-journey.mini-hiori.info/">ソロアルバム①できました！</a></p>
+<p><a href="https://flagship-maker.mini-hiori.info/">ソロアルバム②できました！</a></p>
+<hr>
+<h3>art</h3>
+<ul>
+  <li>ときどき絵も描きます…
+    <ul>
+      <li>最近は、SNSのアバターや自作曲のジャケットのために絵を描くことが多いです(全て自分でやる謎のこだわり)</li>
+      <li>描いた絵は<a href="https://www.pixiv.net/users/22469253">pixiv</a>にあげています！少しずつうまくなっている</li>
+    </ul>
+  </li>
+  <li>機材など
+    <ul>
+      <li>ソフト: CLIP STUDIO PAINT</li>
+      <li>ペンタブ: KUMADORI(筆や写楽)</li>
+    </ul>
+  </li>
+</ul>
+<hr>
+<h3>engineering</h3>
+<ul>
+  <li>role
+    <ul>
+      <li>2019～: サーバーサイドAPI屋さん</li>
+      <li>2021～: SRE屋さん</li>
+    </ul>
+  </li>
+</ul>
+<hr>
+<h3>contact</h3>
+<p>以下どれかでお願いします！相談のみでも歓迎です🙏</p>
+<ul>
+  <li>mail: minihiori2026[at]gmail.com</li>
+  <li><a href="https://twitter.com/mini_hiori">twitter</a>のDM</li>
+</ul>
+<p>DiscordはID: mini_hioriですが、フレンド申請を試みる場合は先に上記手段で一報いただけると助かります！</p>
+<p>基本的には以下のようなスタンスです！</p>
+<ul>
+  <li>ボーカル曲の作詞&amp;作編曲の依頼を受け付けています！(用途&amp;尺は不問)
+    <ul>
+      <li>できれば作詞とボーカルミックスも担当させて頂けると嬉しいです！</li>
+      <li>曲や詞のテーマ・雰囲気の指定は歓迎です！</li>
+    </ul>
+  </li>
+  <li>インスト曲の依頼は原則受け付けていないです！(配信用BGM、SEなど。単にインスト曲の作曲に対するモチベーションが低く…)
+    <ul>
+      <li>どうしてもという場合は相談頂いても大丈夫です！</li>
+    </ul>
+  </li>
+</ul>
+    </main>
+    <footer>
+      <p><small>Hosted on GitHub Pages &mdash; Theme by <a href="https://github.com/orderedlist">orderedlist</a></small></p>
+    </footer>
   </div>
-  <script src="javascripts/scale.fix.js"></script>
 </body>
 
 </html>
