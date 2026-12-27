@@ -22,6 +22,14 @@
   }
 }
 
+/* RocknRoll One (SIL Open Font License 1.1) から「みーにと自己紹介」の文字だけを取り出したもの。
+   タイトルの文言を変えるときは、フォントも取り直す(README参照)。build.py がファイルを埋め込む */
+@font-face {
+  font-family: "Title";
+  src: url("fonts/rocknroll-one-title.woff2") format("woff2");
+  font-display: block;
+}
+
 body {
   margin: 0;
   padding: 50px;
@@ -117,7 +125,9 @@ main {
 /* 左カラム */
 .title {
   color: var(--menu);
+  font-family: "Title", sans-serif;
   font-size: 28px;
+  font-weight: 400;
   line-height: 1.1;
   text-align: center;
 }

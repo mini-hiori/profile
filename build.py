@@ -2,6 +2,7 @@
 
 使い方: python build.py (標準ライブラリのみ)
 """
+import base64
 import csv
 import re
 from datetime import datetime, timedelta, timezone
@@ -62,6 +63,16 @@ def render_works():
     return "\n".join(out)
 
 
+def render_style():
+    """通信を増やさないよう、CSSが参照するフォントを埋め込む。"""
+    def embed(match):
+        data = base64.b64encode((SRC / match[1]).read_bytes()).decode()
+        return f'url("data:font/woff2;base64,{data}")'
+
+    css = (SRC / "style.css").read_text(encoding="utf-8").strip()
+    return re.sub(r'url\("(fonts/[^"]+)"\)', embed, css)
+
+
 def render_page(filename, url, title, description):
     nav = []
     for name, label, *_ in PAGES:
@@ -73,7 +84,7 @@ def render_page(filename, url, title, description):
         "title": escape(title),
         "description": escape(description),
         "url": url,
-        "style": (SRC / "style.css").read_text(encoding="utf-8").strip(),
+        "style": render_style(),
         "nav": "\n".join(nav),
         "content": content.strip(),
     }

@@ -15,6 +15,10 @@ https://profile.mini-hiori.info/
 | ヘッダー・フッター・メタ情報 | `src/layout.html`(タイトルと説明文は `build.py`) |
 | 見た目 | `src/style.css` |
 
+タイトル「みーにと自己紹介」の文字を変える場合は、フォントに含まれる文字も変える必要がある。
+`https://fonts.googleapis.com/css2?family=RocknRoll+One&text=新しいタイトル` をブラウザで開き、
+CSS内のURLのファイルを `src/fonts/rocknroll-one-title.woff2` に上書きする
+
 1. `serve.bat` を実行すると、生成したうえで http://localhost:8080 で確認できる(生成だけなら `python build.py`)
 2. 元のファイルと生成された `docs/` をまとめてコミットする
 
